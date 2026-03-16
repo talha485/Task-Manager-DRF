@@ -1,3 +1,16 @@
-from django.shortcuts import render
+from rest_framework.generics import ListAPIView
+from rest_framework.views import APIView
+from rest_framework.response import Response
 
-# Create your views here.
+from .filters import ManagerFilter
+from .models import Manager  # your model
+from .serializers import ManagerSerializer
+from django_filters.rest_framework import DjangoFilterBackend
+
+class TaskList(ListAPIView):
+    serializer_class = ManagerSerializer
+    queryset = Manager.objects.all()
+    filter_backends = [DjangoFilterBackend]
+    filterset_class = ManagerFilter
+    search_fields = ['user','project','status']
+
