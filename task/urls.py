@@ -1,6 +1,5 @@
-from django.urls import path
-from task.views import TaskList
-
-urlpatterns = [
-    path('task/', TaskList.as_view(), name='task-list'),
-]
+from rest_framework.routers import DefaultRouter
+from .views import ManagerViewSet
+router = DefaultRouter()
+router.register('tasks', ManagerViewSet)
+urlpatterns = router.urls
